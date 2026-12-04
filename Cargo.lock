@@ -4309,6 +4309,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "lightcraft-ios-bridge"
+version = "0.22.0"
+dependencies = [
+ "lightcraft-color",
+ "lightcraft-develop",
+ "lightcraft-pipeline",
+ "lightcraft-raw",
+]
+
+[[package]]
 name = "lightcraft-lensdb"
 version = "0.22.0"
 dependencies = [

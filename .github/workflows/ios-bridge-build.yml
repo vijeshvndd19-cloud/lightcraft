@@ -1,0 +1,37 @@
+name: Build iOS Rust Bridge
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'crates/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - '.github/workflows/ios-bridge-build.yml'
+  workflow_dispatch:
+
+jobs:
+  build-ios-lib:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust iOS targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim
+
+      - name: Build static library for iPadOS (arm64)
+        run: cargo build --release --target aarch64-apple-ios -p lightcraft-ios-bridge
+
+      - name: Build static library for iOS Simulator (arm64)
+        run: cargo build --release --target aarch64-apple-ios-sim -p lightcraft-ios-bridge
+
+      - name: Upload compiled iOS static libraries
+        uses: actions/upload-artifact@v4
+        with:
+          name: lightcraft-ios-staticlibs
+          path: |
+            target/aarch64-apple-ios/release/liblightcraft_ios.a
+            target/aarch64-apple-ios-sim/release/liblightcraft_ios.a
