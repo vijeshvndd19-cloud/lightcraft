@@ -1,0 +1,4 @@
+module LightCraftFFI {
+    header "lightcraft_ios.h"
+    export *
+}
